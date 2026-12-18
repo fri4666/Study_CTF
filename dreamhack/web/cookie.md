@@ -1,4 +1,5 @@
 아래는 전체코드이다.
+
 ```python
 #!/usr/bin/python3
 from flask import Flask, request, render_template, make_response, redirect, url_for
@@ -41,7 +42,13 @@ def login():
 
 app.run(host='0.0.0.0', port=8000)
 ```
-여기서 
+
+코드를 보고 알 수 있는 건 이 정도다.
+
+1. 계정은 guest/guest, admin/FLAG 두 개다.
+2. `index()`는 쿠키의 username이 "admin"일 때만 플래그를 보여준다.
+3. admin 비밀번호가 FLAG라서 정상 로그인은 불가능하다.
+
 ```python
 def login():
     if request.method == 'GET':
@@ -59,5 +66,18 @@ def login():
             return resp 
         return '<script>alert("wrong password");history.go(-1);</script>'
 ```
-여기를 보면 GET방식으로 /login을 접근하게 되면 로그인페이지가 나오는데 
-아이디와 비밀번호가 같으면 쿠키값 username을 아이디로 설정하게 된다.
+
+GET으로 /login에 접근하면 로그인 페이지가 나오고, POST로 보낸 아이디/비밀번호가 `users`에 있는 값과 같으면 쿠키값 username을 아이디로 설정해준다.
+
+`index()`가 쿠키 값만 보고 admin을 판단하니, guest로 로그인한 뒤 쿠키를 admin으로 바꿔보자.
+
+쿠키값을 바꿀 땐 확장프로그램을 사용하면 간단하다.
+guest로 로그인해보면
+
+![Guest_login](images/image-1.png)
+
+Value값을 admin으로 바꾸고 왼쪽 저장버튼을 누르면 된다.
+
+그러고 새로고침하면
+
+![FLAG](images/image.png)
